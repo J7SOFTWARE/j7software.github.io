@@ -238,7 +238,7 @@ footer .copy{font-size:.8rem;color:rgba(255,255,255,.3)}
     <div class="logo-wrap"><div class="logo-tilt" id="logo-tilt"><img src="img/logo.webp" alt="J7Software" class="logo"><span class="logo-shine" aria-hidden="true"></span><span class="logo-star" aria-hidden="true"></span></div></div>
     <p data-t="subtitle">Tvoříme Android hry a aplikace s důrazem na čistý kód, soukromí a férový přístup.</p>
     <div class="choose">
-      <a class="games" href="#games"><div class="k" data-t="k_games">Hrajte</div><div class="t" data-t="nav_games">Hry</div><div class="d" data-t="d_games">Detektivky, plošinovky a logické hry bez reklam.</div></a>
+      <a class="games" href="#games"><div class="k" data-t="k_games">Hrajte</div><div class="t" data-t="nav_games">Hry</div><div class="d" data-t="d_games">Detektivky, plošinovky a logické hry pro celou rodinu.</div></a>
       <a class="apps" href="#apps"><div class="k" data-t="k_apps">Používejte</div><div class="t" data-t="nav_apps">Aplikace</div><div class="d" data-t="d_apps">Praktické nástroje, které respektují vaše soukromí.</div></a>
     </div>
   </header>
@@ -271,7 +271,7 @@ footer .copy{font-size:.8rem;color:rgba(255,255,255,.3)}
 
 <script>
 const PLAY = id => `https://play.google.com/store/apps/details?id=${id}`;
-// hry (14. 11. 2026: 1.–3. díl Inspektora Falka vydány v Google Play; 16. 11.: 4. díl Seven Sisters a 5. díl Monte Carlo jako „Již brzy“): series = díl série Inspektor Falk (řada vedle sebe, seřazená podle čísla); wide = screenshoty na šířku pod sebou; soon = ještě nevyšlo (místo tlačítka štítek)
+// hry (29. 11. 2026: Puffy’s Adventure vydán do produkce v Google Play – místo „Již brzy“ tlačítko Google Play; 14. 11. 2026: 1.–3. díl Inspektora Falka vydány v Google Play; 16. 11.: 4. díl Seven Sisters a 5. díl Monte Carlo jako „Již brzy“): series = díl série Inspektor Falk (řada vedle sebe, seřazená podle čísla); wide = screenshoty na šířku pod sebou; soon = ještě nevyšlo (místo tlačítka štítek)
 const GAMES = [
   { name: "Inspektor Falk: Zastavený čas", name_en: "Inspector Falk: Stopped Time", icon: "apps/inspektorfalk/falkicon.webp", shots: ["apps/inspektorfalk/falk1.webp","apps/inspektorfalk/falk2.webp"], series: 1,
     play: PLAY("com.j7software.inspektorfalk1"), privacy: "apps/inspektorfalk/privacy-policy.html",
@@ -313,7 +313,7 @@ const GAMES = [
     tags: { cz: ["Sport", "Biatlon"], en: ["Sports", "Biathlon"] },
     cz: "Ťukáním běž, zadrž dech a střílej čistě. Hromadný start biatlonu s 12 závodníky!",
     en: "Tap to ski, hold your breath, shoot clean. 12-racer biathlon mass start!" },
-  { name: "Puffy’s Adventure", icon: "apps/puffy/puffyicon.webp", shots: ["apps/puffy/puffy1.webp","apps/puffy/puffy2.webp"], wide: true, soon: true,
+  { name: "Puffy’s Adventure", icon: "apps/puffy/puffyicon.webp", shots: ["apps/puffy/puffy1.webp","apps/puffy/puffy2.webp"], wide: true,
     play: PLAY("com.j7software.puffysadventure"), privacy: "apps/puffy/privacy-policy.html",
     tags: { cz: ["Plošinovka", "Pro děti"], en: ["Platformer", "For kids"] },
     cz: "Barevná plošinovka pro děti – proskákej s Puffym 20 světů, sbírej mince a hvězdy a pomoz mu najít Paffy. Hraje se i offline, bez účtu.",
@@ -353,7 +353,7 @@ const APPS = [
 const T = {
   cz: { nav_games:"Hry", nav_apps:"Aplikace", nav_contact:"Kontakt", k_games:"Hrajte", k_apps:"Používejte",
     subtitle:"Tvoříme Android hry a aplikace s důrazem na čistý kód, soukromí a férový přístup.",
-    d_games:"Detektivky, plošinovky a logické hry bez reklam.", d_apps:"Praktické nástroje, které respektují vaše soukromí.",
+    d_games:"Detektivky, plošinovky a logické hry pro celou rodinu.", d_apps:"Praktické nástroje, které respektují vaše soukromí.",
     v1t:"Transparentní přístup", v1d:"Žádné skryté háčky. Jasně říkáme, jak aplikace fungují a jaká oprávnění potřebují.",
     v2t:"Moderní vývoj", v2d:"Nativní Android a nejnovější technologie. Rychlost, stabilita a skvělá optimalizace.",
     v3t:"Vaše data pod kontrolou", v3d:"Co je vaše, zůstává ve vašem zařízení nebo pod vaší přímou správou.",
@@ -361,7 +361,7 @@ const T = {
     count: n => n + (n === 1 ? " položka" : n < 5 ? " položky" : " položek") },
   en: { nav_games:"Games", nav_apps:"Apps", nav_contact:"Contact", k_games:"Play", k_apps:"Use",
     subtitle:"We build Android games and apps with a focus on clean code, privacy and a fair approach.",
-    d_games:"Mysteries, platformers and puzzle games with no ads.", d_apps:"Practical tools that respect your privacy.",
+    d_games:"Mysteries, platformers and puzzle games for the whole family.", d_apps:"Practical tools that respect your privacy.",
     v1t:"Transparent Approach", v1d:"No hidden catches. We clearly say how our apps work and what permissions they need.",
     v2t:"Modern Development", v2d:"Native Android and the latest technologies. Speed, stability and excellent optimization.",
     v3t:"Your Data Under Control", v3d:"What is yours stays on your device or under your direct management.",
