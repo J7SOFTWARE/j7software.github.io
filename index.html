@@ -138,7 +138,7 @@ dialog svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.5
 <a class="skip" href="#games" data-t="skip">Přeskočit na obsah</a>
 <div class="shell">
 <header class="side">
-  <a class="brand" href="#"><img src="img/logo-wide.webp" width="640" height="168" alt="J7Software"></a>
+  <a class="brand" href="./"><img src="img/logo-wide.webp" width="640" height="168" alt="J7Software"></a>
   <div class="intro"><h1 data-t="h1">Hry a aplikace pro Android</h1><p class="lead" data-t="subtitle"></p></div>
   <nav><a href="#games"><span data-t="nav_games">Hry</span><span id="n-games"></span></a><a href="#apps"><span data-t="nav_apps">Aplikace</span><span id="n-apps"></span></a><a href="#contact"><span data-t="nav_contact">Kontakt</span></a></nav>
   <div class="foot"><a class="yt" href="https://www.youtube.com/@j7software" target="_blank" rel="noopener" aria-label="YouTube"><img src="img/youtube.webp" width="126" height="88" alt=""><span>YouTube</span></a>
@@ -356,6 +356,12 @@ function setLang(l) {
 $("btn-cz").onclick = () => setLang("cz");
 $("btn-en").onclick = () => setLang("en");
 $("mail").onclick = e => { e.preventDefault(); const a = ["j7software", "post.cz"].join("@"); e.currentTarget.textContent = a; location.href = "mailto:" + a; };
+
+// logo: nahoru na začátek, adresa zůstane čistá (bez #)
+document.querySelector(".brand").addEventListener("click", e => {
+  if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault(); history.replaceState(null, "", location.pathname + location.search); scrollTo({ top: 0 });
+});
 
 // prohlížeč snímků
 const lb = $("lightbox"), lbImg = $("lightbox-img"); let set = [], at = 0;
