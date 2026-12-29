@@ -216,12 +216,12 @@ const GAMES = [
     tags: { cz: ["Kostky", "2 hráči"], en: ["Dice", "2 players"] },
     cz: "Kostková hra Jedničky a pětky se skutečnou 3D fyzikou. Hraj proti počítači ve třech obtížnostech nebo s kamarádem na jednom telefonu. Reklamy můžeš odstranit jednorázovým nákupem.",
     en: "Ones and Fives dice game with real 3D physics. Play against the computer on three difficulty levels or with a friend on one phone. Ads can be removed with a one-time purchase." },
-  { name: "Biathlon Rush: Mass Start", icon: "apps/biathlon/biathlonicon.webp", shots: ["apps/biathlon/biathlon1.webp","apps/biathlon/biathlon2.webp"], wide: true, cover: 1, featured: 1,
+  { name: "Biathlon Rush: Mass Start", icon: "apps/biathlon/biathlonicon.webp", shots: ["apps/biathlon/biathlon1.webp","apps/biathlon/biathlon2.webp"], wide: true, cover: 1, featured: 2,
     play: PLAY("com.j7software.biathlonrush"), privacy: "apps/biathlon/privacy-policy.html",
     tags: { cz: ["Sport", "Biatlon"], en: ["Sports", "Biathlon"] },
     cz: "Ťukáním běž, zadrž dech a střílej čistě. Hromadný start biatlonu s 12 závodníky!",
     en: "Tap to ski, hold your breath, shoot clean. 12-racer biathlon mass start!" },
-  { name: "Giant Slalom Rush: Alpine Ski Cup", icon: "apps/downhill/ikona_google_play_512.png", shots: ["apps/downhill/downhill1.webp","apps/downhill/downhill2.webp"], wide: true, featured: 2, soon: true, soon_play: true, video: "https://www.youtube.com/watch?v=DzInUqYLHvQ",
+  { name: "Giant Slalom Rush: Alpine Ski Cup", icon: "apps/downhill/ikona_google_play_512.png", shots: ["apps/downhill/downhill1.webp","apps/downhill/downhill2.webp"], wide: true, featured: 1, soon: true, soon_play: true, video: "https://www.youtube.com/watch?v=DzInUqYLHvQ",
     play: PLAY("com.j7software.downhillrush"), privacy: "apps/downhill/privacy-policy.html",
     tags: { cz: ["Sport", "Lyžování", "Zdarma na zkoušku"], en: ["Sports", "Skiing", "Free to try"] },
     cz: "Závodní lyžování ve 3D: 15 tratí, obří slalom, slalom, sjezd i ski cross. První 3 tratě zdarma, bez reklam.",
@@ -332,7 +332,7 @@ function render() {
   $("n-games").textContent = GAMES.length; $("n-apps").textContent = APPS.length;
   $("q").placeholder = X[lang].find; $("q").setAttribute("aria-label", X[lang].find);
   $("policies").innerHTML = [...games, ...APPS].filter(x => !x.series || x.series === 1).map(x => `<li><a href="${x.privacy}">${x.series ? T[lang].falk_h : nameOf(x).split(/ – |: /)[0]}</a></li>`).join("");
-  open(idOf(games[0]), true); filter();
+  open(idOf(games[0]), true); filter();  // první hra má snímky rovnou otevřené
   // u připravovaných věcí ověřit, že snímky už existují
   [...GAMES, ...APPS].filter(x => x.soon).forEach(x => { const im = new Image(); im.onerror = () => { const b = document.querySelector(`[data-open="${idOf(x)}"]`); if (b) b.remove(); }; im.src = x.shots[0]; });
 }
