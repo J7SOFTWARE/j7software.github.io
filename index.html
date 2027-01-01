@@ -79,6 +79,15 @@ h2{font-size:1.9rem;font-weight:700}
 .links button[aria-expanded=true] svg{transform:rotate(180deg)}
 .play img{height:50px;width:auto;margin:-4px -6px 0 0}.play:hover{opacity:.85}
 .soon{font-weight:600;background:var(--soft);padding:.55rem .9rem;border-radius:8px;font-size:.95rem;max-width:150px;text-align:center;line-height:1.3}
+/* upozornění e-mailem na vydání */
+.act .tell{display:flex;justify-content:center;width:100%;min-height:42px;padding:.4rem .9rem;margin-top:.9rem;font-size:.95rem}
+.notify{margin-top:1.2rem;background:var(--soft);border-radius:12px;padding:1.2rem 1.3rem}
+.notify label{display:block;font-weight:600;margin-bottom:.6rem}
+.notify .line{display:flex;gap:.6rem;max-width:520px}
+.notify input[type=email]{flex:1;min-width:0;min-height:46px;border:1px solid var(--line);border-radius:8px;padding:0 1rem;background:#fff}
+.notify .hp{position:absolute;left:-9999px}
+.notify .note{color:var(--muted);font-size:.9rem;margin-top:.7rem;max-width:64ch}
+.notify .done{font-weight:600}.notify .done:not(:empty){margin-top:.7rem}
 .stage{display:flex;gap:1rem;margin-top:1.2rem;background:var(--tint);border-radius:12px;padding:1.1rem;justify-content:center}
 .shot{cursor:zoom-in;min-width:0}
 .stage .shot img{height:330px;width:auto;aspect-ratio:.52;object-fit:cover}
@@ -116,6 +125,9 @@ footer .docs{margin-bottom:1.4rem}
   .row .act{grid-column:2}
   .play img{margin-left:-10px}
   .soon{display:inline-block;max-width:none}
+  .act .tell{display:flex;width:max-content}
+  .notify .line{flex-direction:column}
+  .notify .btn{justify-content:center}
   .stage .shot img{height:auto;max-height:300px;width:100%}
   .stage.wide{flex-direction:column}
   .values,footer{grid-template-columns:1fr;gap:1.75rem}
@@ -176,7 +188,9 @@ dialog svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.5
    featured = velká karta nahoře (pořadí)
    wide     = snímky na šířku (první je velký, druhý jako náhled; cover:1 = velký bude druhý)
    soon     = ještě nevyšlo; soon_play = „Již brzy na Google Play“; po vydání obojí odstranit
-   video    = odkaz na YouTube (nepovinné) */
+   video    = odkaz na YouTube (nepovinné)
+   notify   = adresa formuláře z Brevo (https://….sibforms.com/serve/…) → u hry se „soon“ se objeví tlačítko „Dejte mi vědět“;
+              dokud je prázdná, tlačítko se neukáže; každá hra má v Brevo vlastní formulář; po vydání odstranit */
 const PLAY = id => `https://play.google.com/store/apps/details?id=${id}`;
 // hry (5. 12. 2026: Biathlon Rush: Mass Start vydán v Google Play – místo „Již brzy“ tlačítko Google Play, opraveno ID balíčku na com.j7software.biathlonrush; 29. 11. 2026: Puffy’s Adventure vydán do produkce v Google Play – místo „Již brzy“ tlačítko Google Play; 14. 11. 2026: 1.–3. díl Inspektora Falka vydány v Google Play; 28. 12. 2026: 4. díl Seven Sisters a 5. díl Monte Carlo vydány v Google Play): series = díl série Inspektor Falk (řada vedle sebe, seřazená podle čísla); wide = screenshoty na šířku pod sebou; soon = ještě nevyšlo (místo tlačítka štítek)
 // 21. 12. 2026: horní řada = Biathlon Rush + Giant Slalom Rush: Alpine Ski Cup (dřív Downhill Rush, přejmenováno 26. 12. 2026; featured = pořadí; soon + soon_play = „Již brzy na Google Play“, po vydání odstranit obě)
@@ -222,10 +236,20 @@ const GAMES = [
     cz: "Ťukáním běž, zadrž dech a střílej čistě. Hromadný start biatlonu s 12 závodníky!",
     en: "Tap to ski, hold your breath, shoot clean. 12-racer biathlon mass start!" },
   { name: "Giant Slalom Rush: Alpine Ski Cup", icon: "apps/downhill/ikona_google_play_512.png", shots: ["apps/downhill/downhill1.webp","apps/downhill/downhill2.webp"], wide: true, featured: 1, soon: true, soon_play: true, video: "https://www.youtube.com/watch?v=DzInUqYLHvQ",
+    notify: "https://2d09015b.sibforms.com/serve/MUIFAJ8ovFGzsAIk8nWMPos3b6O6lpPANUd49F8vZkigiLT-OZtjzy6I8iHZENMjO-b2F2GYjkdfWqCNcQTR_jmbM2Ge5GSRcDCVHpmO3jDiuUQTVSrrBzzxtFmkhdtlhQyBLAPRAsv76XslzFKLn1uOQ4OEE1eG4Ycxiny9D_lLNs6oygm72FqXRs3vgNAYIfELp94TTaXjJ6wHDA==",  // formulář v Brevo: „moje nabidky“, seznam Giant Slalom Rush
     play: PLAY("com.j7software.downhillrush"), privacy: "apps/downhill/privacy-policy.html",
     tags: { cz: ["Sport", "Lyžování", "Zdarma na zkoušku"], en: ["Sports", "Skiing", "Free to try"] },
     cz: "Závodní lyžování ve 3D: 15 tratí, obří slalom, slalom, sjezd i ski cross. První 3 tratě zdarma, bez reklam.",
     en: "3D ski racing: 15 tracks, giant slalom, slalom, downhill and ski cross. The first 3 tracks are free, no ads." },
+  /* PŘIPRAVENO: Whitewater Rush – zatím se na webu nezobrazuje. Nahrát ikonu a snímky do apps/whitewater/, doplnit popis a adresu z Brevo
+     a smazat tento řádek i řádek s koncem komentáře níže.
+  { name: "Whitewater Rush: Kayak Cup", icon: "apps/whitewater/whitewatericon.webp", shots: ["apps/whitewater/whitewater1.webp","apps/whitewater/whitewater2.webp"], wide: true, featured: 3, soon: true, soon_play: true,
+    notify: "",
+    play: PLAY("com.j7software.whitewaterrush"), privacy: "apps/whitewater/privacy-policy.html",
+    tags: { cz: ["Sport", "Kajak"], en: ["Sports", "Kayaking"] },
+    cz: "DOPLNIT POPIS",
+    en: "ADD DESCRIPTION" },
+  */
   { name: "Puffy’s Adventure", icon: "apps/puffy/puffyicon.webp", shots: ["apps/puffy/puffy1.webp","apps/puffy/puffy2.webp"], wide: true,
     play: PLAY("com.j7software.puffysadventure"), privacy: "apps/puffy/privacy-policy.html",
     tags: { cz: ["Plošinovka", "Pro děti"], en: ["Platformer", "For kids"] },
@@ -301,6 +325,20 @@ let lang = "cz";
 
 const X = { cz: { find:"Hledat hru nebo aplikaci", shots:"Snímky", none:"Nic takového tu není. Zkuste jiné slovo, třeba „baterie“ nebo „detektivka“." },
   en: { find:"Search games and apps", shots:"Screenshots", none:"Nothing matches. Try another word, such as “battery” or “mystery”." } };
+// upozornění na vydání e-mailem (formulář se odesílá do Brevo)
+const N = { cz: { tell:"Dejte mi vědět", label:"Pošleme vám e-mail, až hra vyjde na Google Play", ph:"vas@email.cz", send:"Přihlásit se",
+    note:"Pošleme jen zprávu o vydání této hry, žádný newsletter. Odhlásit se můžete kdykoli.", policy:"Jak nakládáme s e-mailem",
+    done:"Přihlášení dokončete v nově otevřené kartě a pak klepněte na odkaz v potvrzovacím e-mailu. Nevidíte ho? Podívejte se do složky Hromadné, Promoakce nebo Spam." },
+  en: { tell:"Notify me", label:"We’ll email you when the game is out on Google Play", ph:"you@example.com", send:"Sign up",
+    note:"We’ll only email you about the release of this game, no newsletter. You can unsubscribe at any time.", policy:"How we handle your email",
+    done:"Finish signing up in the tab that just opened, then tap the link in the confirmation email. Can’t find it? Check your Promotions or Spam folder." } };
+const notifyBtn = (x, id) => x.soon && x.notify ? `<button class="btn tell" aria-expanded="false" aria-controls="n-${id}" data-tell="${id}">${N[lang].tell}</button>` : "";
+const notifyForm = (x, id) => x.soon && x.notify ? `<form class="notify" id="n-${id}" action="${x.notify}" method="post" target="_blank" hidden>
+      <label for="e-${id}">${N[lang].label}</label>
+      <div class="line"><input type="email" id="e-${id}" name="EMAIL" required autocomplete="email" placeholder="${N[lang].ph}"><button class="btn">${N[lang].send}</button></div>
+      <input class="hp" type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true"><input type="hidden" name="locale" value="en">
+      <p class="note">${N[lang].note} <a href="email-privacy.html${lang === "cz" ? "#cs" : ""}" target="_blank" rel="noopener">${N[lang].policy}</a></p>
+      <p class="done" role="status"></p></form>` : "";
 const shot = (x, i) => `<button class="shot" data-id="${idOf(x)}" data-i="${i}" aria-label="${nameOf(x)}: ${T[lang].shot} ${i + 1}"><img src="${x.shots[i]}" alt="" loading="lazy"></button>`;
 function row(x) {
   const id = idOf(x);
@@ -308,7 +346,8 @@ function row(x) {
     <div><h3>${nameOf(x)}</h3><p class="tags">${x.tags[lang].join(", ")}</p><p class="desc">${x[lang]}</p>
       <div class="links"><button aria-expanded="false" aria-controls="s-${id}" data-open="${id}">${X[lang].shots}<svg viewBox="0 0 24 24" aria-hidden="true" style="display:inline"><path d="M4 8l8 8 8-8"/></svg></button>
       ${x.video ? `<a href="${x.video}" target="_blank" rel="noopener">${T[lang].video}</a>` : ""}<a href="${x.privacy}" target="_blank" rel="noopener">${T[lang].privacy}</a></div></div>
-    <div class="act">${x.soon ? `<span class="soon">${x.soon_play ? T[lang].soon_play : T[lang].soon}</span>` : `<a class="play" href="${x.play}" target="_blank" rel="noopener"><img src="img/googleplay.webp" width="450" height="150" alt="${T[lang].play_alt}: ${nameOf(x)}"></a>`}</div></div>
+    <div class="act">${x.soon ? `<span class="soon">${x.soon_play ? T[lang].soon_play : T[lang].soon}</span>${notifyBtn(x, id)}` : `<a class="play" href="${x.play}" target="_blank" rel="noopener"><img src="img/googleplay.webp" width="450" height="150" alt="${T[lang].play_alt}: ${nameOf(x)}"></a>`}</div></div>
+    ${notifyForm(x, id)}
     <div class="stage${x.wide ? " wide" : ""}" id="s-${id}" hidden${TINT[dir(x)] ? ` style="--tint:${TINT[dir(x)]}"` : ""}></div></article>`;
 }
 function open(id, on) {
@@ -317,6 +356,12 @@ function open(id, on) {
   s.hidden = !on; b.setAttribute("aria-expanded", on);
 }
 document.addEventListener("click", e => { const b = e.target.closest("[data-open]"); if (b) open(b.dataset.open, b.getAttribute("aria-expanded") !== "true"); });
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-tell]"); if (!b) return;
+  const f = $("n-" + b.dataset.tell); f.hidden = !f.hidden; b.setAttribute("aria-expanded", !f.hidden);
+  if (!f.hidden) f.elements.EMAIL.focus();
+});
+document.addEventListener("submit", e => { if (e.target.matches(".notify")) e.target.querySelector(".done").textContent = N[lang].done; });
 const plain = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 function filter() {
   const q = plain($("q").value.trim()); let any = 0;
