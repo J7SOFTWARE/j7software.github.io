@@ -87,7 +87,7 @@ h2{font-size:1.9rem;font-weight:700}
 .notify input[type=email]{flex:1;min-width:0;min-height:46px;border:1px solid var(--line);border-radius:8px;padding:0 1rem;background:#fff}
 .notify .hp{position:absolute;left:-9999px}
 .notify .note{color:var(--muted);font-size:.9rem;margin-top:.7rem;max-width:64ch}
-.notify .done{font-weight:600}.notify .done:not(:empty){margin-top:.7rem}
+.notify .done{font-weight:600}.notify .note:not([hidden])+.done:not(:empty){margin-top:.7rem}.notify .err{color:#b3261e}.notify .btn:disabled{opacity:.6;cursor:default}
 .stage{display:flex;gap:1rem;margin-top:1.2rem;background:var(--tint);border-radius:12px;padding:1.1rem;justify-content:center}
 .shot{cursor:zoom-in;min-width:0}
 .stage .shot img{height:330px;width:auto;aspect-ratio:.52;object-fit:cover}
@@ -328,12 +328,14 @@ const X = { cz: { find:"Hledat hru nebo aplikaci", shots:"Snímky", none:"Nic ta
 // upozornění na vydání e-mailem (formulář se odesílá do Brevo)
 const N = { cz: { tell:"Dejte mi vědět", label:"Pošleme vám e-mail, až hra vyjde na Google Play", ph:"vas@email.cz", send:"Přihlásit se",
     note:"Pošleme jen zprávu o vydání této hry, žádný newsletter. Odhlásit se můžete kdykoli.", policy:"Jak nakládáme s e-mailem",
-    done:"Přihlášení dokončete v nově otevřené kartě a pak klepněte na odkaz v potvrzovacím e-mailu. Nevidíte ho? Podívejte se do složky Hromadné, Promoakce nebo Spam." },
+    sending:"Odesílám…", done:"Skoro hotovo! Poslali jsme vám e-mail, přihlášení v něm potvrďte klepnutím na tlačítko. Nevidíte ho? Podívejte se do složky Hromadné, Promoakce nebo Spam.",
+    bad:"Zkontrolujte prosím e-mailovou adresu a zkuste to znovu.", fail:"Přihlášení se nepodařilo odeslat. Zkuste to prosím za chvíli znovu." },
   en: { tell:"Notify me", label:"We’ll email you when the game is out on Google Play", ph:"you@example.com", send:"Sign up",
     note:"We’ll only email you about the release of this game, no newsletter. You can unsubscribe at any time.", policy:"How we handle your email",
-    done:"Finish signing up in the tab that just opened, then tap the link in the confirmation email. Can’t find it? Check your Promotions or Spam folder." } };
+    sending:"Sending…", done:"Almost done! We’ve sent you an email, tap the button in it to confirm. Can’t find it? Check your Promotions or Spam folder.",
+    bad:"Please check your email address and try again.", fail:"We couldn’t send your sign-up. Please try again in a moment." } };
 const notifyBtn = (x, id) => x.soon && x.notify ? `<button class="btn tell" aria-expanded="false" aria-controls="n-${id}" data-tell="${id}">${N[lang].tell}</button>` : "";
-const notifyForm = (x, id) => x.soon && x.notify ? `<form class="notify" id="n-${id}" action="${x.notify}" method="post" target="_blank" hidden>
+const notifyForm = (x, id) => x.soon && x.notify ? `<form class="notify" id="n-${id}" action="${x.notify}" method="post" hidden>
       <label for="e-${id}">${N[lang].label}</label>
       <div class="line"><input type="email" id="e-${id}" name="EMAIL" required autocomplete="email" placeholder="${N[lang].ph}"><button class="btn">${N[lang].send}</button></div>
       <input class="hp" type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true"><input type="hidden" name="locale" value="en">
@@ -361,7 +363,18 @@ document.addEventListener("click", e => {
   const f = $("n-" + b.dataset.tell); f.hidden = !f.hidden; b.setAttribute("aria-expanded", !f.hidden);
   if (!f.hidden) f.elements.EMAIL.focus();
 });
-document.addEventListener("submit", e => { if (e.target.matches(".notify")) e.target.querySelector(".done").textContent = N[lang].done; });
+// odeslání do Brevo na pozadí; Brevo odpovídá JSONem {success, message | errors}
+document.addEventListener("submit", async e => {
+  const f = e.target; if (!f.matches(".notify")) return;
+  e.preventDefault();
+  const b = f.querySelector(".btn"), m = f.querySelector(".done"), data = new FormData(f);
+  if (b.disabled) return;
+  b.disabled = true; m.classList.remove("err"); m.textContent = N[lang].sending;
+  let state = "fail";
+  try { const r = await (await fetch(f.action, { method: "POST", body: data })).json(); state = r.success ? "done" : r.errors && r.errors.EMAIL ? "bad" : "fail"; } catch (x) {}
+  m.textContent = N[lang][state]; m.classList.toggle("err", state !== "done"); b.disabled = false;
+  if (state === "done") f.querySelectorAll("label, .line, .note").forEach(el => el.hidden = true);
+});
 const plain = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 function filter() {
   const q = plain($("q").value.trim()); let any = 0;
