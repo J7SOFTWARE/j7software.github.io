@@ -105,7 +105,7 @@ footer ul{list-style:none;columns:2}footer li{break-inside:avoid}
 footer li a{display:inline-block;padding:.2rem 0;color:var(--muted);text-decoration:none;font-size:.96rem}
 footer li a:hover{color:var(--ink);text-decoration:underline}
 footer .docs{margin-bottom:1.4rem}
-.copy{grid-column:1/-1;color:var(--muted);font-size:.92rem}.copy a{color:inherit;text-decoration:none;margin-left:.4rem}.copy a:hover{text-decoration:underline}
+.copy{grid-column:1/-1;color:var(--muted);font-size:.92rem}
 @media (max-width:960px){
   .shell{display:block}
   .side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:1.1rem 1.25rem 1.5rem;gap:1.1rem;display:grid;grid-template-columns:1fr auto;align-items:center}
@@ -171,7 +171,7 @@ dialog svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.5
   <div><div class="docs"><h3 data-t="docs"></h3><ul>
     <li><a href="j7software_terms.html" data-t="terms"></a></li><li><a href="apps/tchikimail/help.html" data-t="help_mail"></a></li><li><a href="apps/biathlon/biathlon_guide.html" data-t="help_bia"></a></li></ul></div>
     <h3 data-t="privacy_all"></h3><ul id="policies"></ul></div>
-  <p class="copy">&copy; 2026 J7Software. <span data-t="rights"></span> <a href="provozovatel.html" data-t="operator"></a></p>
+  <p class="copy">&copy; 2026 J7Software. <span data-t="rights"></span></p>
 </footer>
 </div></div>
 
@@ -299,7 +299,7 @@ const T = {
     v3t:"Vaše data pod kontrolou", v3d:"Co je vaše, zůstává ve vašem zařízení nebo pod vaší přímou správou.",
     soon:"Již brzy", soon_play:"Již brzy na Google Play", play_alt:"Stáhnout z Google Play", privacy:"Ochrana soukromí", video:"Přehrát video", shot:"zvětšit snímek",
     contact_h:"Napište nám", contact_btn:"Zobrazit e-mail", yt:"Sledujte nás na YouTube", docs:"Podmínky a nápověda", terms:"Podmínky používání",
-    help_mail:"Nápověda TchikiMail", help_bia:"Průvodce Biathlon Rush", privacy_all:"Ochrana soukromí", rights:"Všechna práva vyhrazena.", operator:"Provozovatel", prev:"Předchozí snímek", next:"Další snímek", close:"Zavřít" },
+    help_mail:"Nápověda TchikiMail", help_bia:"Průvodce Biathlon Rush", privacy_all:"Ochrana soukromí", rights:"Všechna práva vyhrazena.", prev:"Předchozí snímek", next:"Další snímek", close:"Zavřít" },
   en: { skip:"Skip to content", nav_games:"Games", nav_apps:"Apps", nav_contact:"Contact",
     h1:"Games and apps for Android", subtitle:"We build them with a focus on clean code, privacy and a fair approach.",
     go_games:"Browse games", go_apps:"Browse apps", pick:"Tap an icon to go straight to it.",
@@ -310,7 +310,7 @@ const T = {
     v3t:"Your data under control", v3d:"What is yours stays on your device or under your direct management.",
     soon:"Coming soon", soon_play:"Coming soon on Google Play", play_alt:"Get it on Google Play", privacy:"Privacy policy", video:"Watch video", shot:"enlarge screenshot",
     contact_h:"Get in touch", contact_btn:"Show email", yt:"Follow us on YouTube", docs:"Terms and help", terms:"Terms of service",
-    help_mail:"TchikiMail help", help_bia:"Biathlon Rush guide", privacy_all:"Privacy policies", rights:"All rights reserved.", operator:"Legal notice", prev:"Previous screenshot", next:"Next screenshot", close:"Close" },
+    help_mail:"TchikiMail help", help_bia:"Biathlon Rush guide", privacy_all:"Privacy policies", rights:"All rights reserved.", prev:"Previous screenshot", next:"Next screenshot", close:"Close" },
 };
 
 const $ = id => document.getElementById(id);
