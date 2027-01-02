@@ -388,7 +388,7 @@ function render() {
   $("n-games").textContent = GAMES.length; $("n-apps").textContent = APPS.length;
   $("q").placeholder = X[lang].find; $("q").setAttribute("aria-label", X[lang].find);
   $("policies").innerHTML = [...games, ...APPS].filter(x => !x.series || x.series === 1).map(x => `<li><a href="${x.privacy}">${x.series ? T[lang].falk_h : nameOf(x).split(/ – |: /)[0]}</a></li>`).join("");
-  open(idOf(games[0]), true); filter();  // první hra má snímky rovnou otevřené
+  games.filter((g, i) => !i || g.soon).forEach(g => open(idOf(g), true)); filter();  // první hra a připravované hry mají snímky rovnou otevřené
   // u připravovaných věcí ověřit, že snímky už existují
   [...GAMES, ...APPS].filter(x => x.soon).forEach(x => { const im = new Image(); im.onerror = () => { const b = document.querySelector(`[data-open="${idOf(x)}"]`); if (b) b.remove(); }; im.src = x.shots[0]; });
 }
